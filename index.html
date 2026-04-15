@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieHub | Discover & Watch Legally</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --primary: #e50914;
+            --bg-body: #0a0a0a;
+            --bg-card: #181818;
+            --text-light: #ffffff;
+            --text-dim: #b3b3b3;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- AD BANNER STYLES --- */
+        .ad-banner {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px auto;
+            min-height: 90px;
+            background: #111;
+            border: 1px dashed #333;
+            color: #444;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 12px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.95)), 
+                        url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.2rem, 8vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 35px;
+            max-width: 650px;
+            margin-inline: auto;
+        }
+
+        .btn-netflix {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3);
+        }
+
+        .btn-netflix:hover {
+            background-color: #ff0f1a;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(229, 9, 20, 0.5);
+        }
+
+        /* --- SEARCH & FILTERS --- */
+        .filter-section {
+            padding: 60px 0 20px;
+        }
+
+        .search-container {
+            max-width: 650px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 16px 20px 16px 55px;
+            background: var(--bg-card);
+            border: 1px solid #333;
+            border-radius: 40px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-container input:focus { 
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.2);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        .filter-groups {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .f-btn {
+            background: var(--bg-card);
+            border: 1px solid #333;
+            color: var(--text-dim);
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .f-btn.active, .f-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* --- MOVIE GRID --- */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .movie-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid transparent;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(229, 9, 20, 0.3);
+        }
+
+        .poster-container {
+            position: relative;
+            height: 330px;
+            overflow: hidden;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .movie-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-meta {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            padding: 18px;
+            background: linear-gradient(to top, #111, var(--bg-card));
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .rating i { color: #f4c518; margin-right: 4px; }
+
+        /* --- SHOW MORE --- */
+        .load-more-container {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .btn-load {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--text-light);
+            padding: 12px 40px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-load:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            max-width: 850px;
+            width: 100%;
+            border-radius: 15px;
+            position: relative;
+            max-height: 95vh;
+            overflow-y: auto;
+            box-shadow: 0 0 50px rgba(0,0,0,1);
+            animation: modalFadeIn 0.4s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px; right: 25px;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10;
+            color: white;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: none;
+        }
+
+        .modal-details {
+            padding: 40px;
+        }
+
+        .modal-details h2 { font-size: 2.2rem; margin-bottom: 10px; font-weight: 700; }
+        .modal-genre { color: var(--primary); font-weight: 600; margin-bottom: 15px; display: block; letter-spacing: 1px; }
+        .modal-desc { color: var(--text-dim); margin-bottom: 30px; font-size: 1rem; line-height: 1.8; }
+
+        .btn-watch {
+            background: white;
+            color: black;
+            padding: 14px 35px;
+            border-radius: 5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .btn-watch:hover {
+            background: #ddd;
+            transform: translateY(-2px);
+        }
+
+        /* --- SECTIONS --- */
+        #about { padding: 100px 0; text-align: center; background: #0c0c0c; }
+        #about h2 { font-size: 2.5rem; margin-bottom: 25px; }
+        
+        #contact { padding: 100px 0; }
+        #contact h2 { text-align: center; font-size: 2.5rem; margin-bottom: 50px; }
+        
+        .contact-form {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 500; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 14px; background: #0a0a0a; border: 1px solid #333; color: white; border-radius: 6px; outline: none; transition: var(--transition);
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
+
+        .btn-submit {
+            width: 100%; background: var(--primary); color: white; border: none; padding: 14px; font-weight: 700; border-radius: 6px; cursor: pointer; transition: var(--transition); font-size: 1rem;
+        }
+        .btn-submit:hover { background: #ff0f1a; transform: translateY(-2px); }
+
+        /* --- FOOTER --- */
+        footer { padding: 60px 0 40px; text-align: center; border-top: 1px solid #222; color: var(--text-dim); font-size: 0.9rem; }
+        .socials { margin-bottom: 25px; font-size: 1.5rem; }
+        .socials a { margin: 0 15px; transition: var(--transition); color: var(--text-dim); }
+        .socials a:hover { color: var(--primary); transform: translateY(-3px); }
+
+        #no-movies { text-align: center; padding: 80px 20px; display: none; }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .movie-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; }
+            .poster-container { height: 250px; }
+            .modal-content { width: 95%; }
+            .modal-details { padding: 25px; }
+            .modal-details h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="mainNav">
+        <div class="container nav-content">
+            <a href="#" class="logo">MovieHub</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#movies">Movies</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+       <!-- HERO -->
+    <section id="hero">
+        <div class="container hero-content">
+            <h1>Discover Your Next Favorite Movie</h1>
+            <p>Explore trailers, ratings, and where to watch in one place. Your ultimate guide to legal streaming.</p>
+            <a href="#movies" class="btn-netflix">Browse Movies</a>
+        </div>
+    </section>
+
+    <!-- AD 1 -->
+    <div class="container">
+        <div class="ad-banner"><script>
+  atOptions = {
+    'key' : '95773fb1e9c89ce70b1987cf4826e5ce',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/95773fb1e9c89ce70b1987cf4826e5ce/invoke.js"></script>
+</div>
+    </div>
+
+    <!-- MOVIE DISCOVERY -->
+    <section id="movies" class="filter-section">
+        <div class="container">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search movies by title...">
+            </div>
+
+            <div class="filter-groups">
+                <button class="f-btn active" data-filter="All" data-type="genre">All Genres</button>
+                <button class="f-btn" data-filter="Action" data-type="genre">Action</button>
+                <button class="f-btn" data-filter="Sci-Fi" data-type="genre">Sci-Fi</button>
+                <button class="f-btn" data-filter="Drama" data-type="genre">Drama</button>
+                <button class="f-btn" data-filter="Thriller" data-type="genre">Thriller</button>
+                <button class="f-btn" data-filter="Comedy" data-type="genre">Comedy</button>
+                <button class="f-btn" data-filter="Horror" data-type="genre">Horror</button>
+                <button class="f-btn" data-filter="Adventure" data-type="genre">Adventure</button>
+                <span style="color: #333; padding: 0 5px; line-height: 2.5;">|</span>
+                <button class="f-btn" data-filter="Hollywood" data-type="industry">Hollywood</button>
+                <button class="f-btn" data-filter="Bollywood" data-type="industry">Bollywood</button>
+            </div>
+
+            <!-- AD 2 -->
+            <div class="ad-banner">
+          <script>
+  atOptions = {
+    'key' : '95773fb1e9c89ce70b1987cf4826e5ce',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/95773fb1e9c89ce70b1987cf4826e5ce/invoke.js"></script>
+          </div>
+
+            <div id="movieGrid" class="movie-grid"></div>
+
+            <div id="no-movies">
+                <i class="fas fa-search" style="font-size: 3.5rem; color: #222; margin-bottom: 20px;"></i>
+                <h3 style="font-size: 1.5rem;">No movies match your criteria</h3>
+                <p style="color: var(--text-dim);">Try adjusting your filters or search term.</p>
+            </div>
+
+            <div class="load-more-container">
+                <button id="loadMoreBtn" class="btn-load">Show More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <h2>About MovieHub</h2>
+            <p style="max-width: 850px; margin: 0 auto; color: var(--text-dim); font-size: 1.1rem; line-height: 1.8;">
+                MovieHub is a movie discovery website created by Ranveer Valmiki . It helps users explore trailers, ratings, summaries, and legal platforms where movies are available to watch. The goal is to provide a clean and premium experience for movie lovers.
+            </p>
+        </div>
+    </section>
+
+    <!-- AD 3 -->
+    <div class="container">
+        <div class="ad-banner">
+      <script>
+  atOptions = {
+    'key' : '020257f86cfcad8189b76b0d78212e2a',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/020257f86cfcad8189b76b0d78212e2a/invoke.js"></script>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="subject" required placeholder="General Inquiry">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="message" rows="6" required placeholder="Your message here..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://x.com/vijay_valm38106"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/danieldash_1811/?next=%2F&hl=en"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@VijayValmiki-mr4ro"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2026 MovieHub. Created by Ranveer Valmiki. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- MOVIE DATA ---
+        const movies = [
+            {
+                id: 1,
+                title: "Inception",
+                rating: 8.8,
+                genre: "Sci-Fi",
+                industry: "Hollywood",
+                poster: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070&auto=format&fit=crop",
+                description: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+                trailer: "YoHD9XEInc0",
+                watchLink: "https://hdmovie4.com/movie/89842-inception-2010-hindi-dubbed/"
+            },
+            {
+                id: 2,
+                title: "Pathaan",
+                rating: 6.5,
+                genre: "Action",
+                industry: "Bollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BNTU2MzZkNDMtYTM3Yy00ZjEyLTljZDUtNWZhYTNjYWRlODc5XkEyXkFqcGc@._V1_.jpg",
+                description: "An Indian agent races against a doomsday clock as a ruthless mercenary, with a bitter vendetta, unleashes a futuristic weapon against his homeland.",
+                trailer: "vqu4z34wENw",
+                watchLink: "https://hdmovie4.com/movie/67391-pathaan-2023-hindi-hd/"
+            },
+            {
+                id: 3,
+                title: "Interstellar",
+                rating: 8.7,
+                genre: "Sci-Fi",
+                industry: "Hollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+                description: "When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to pilot a spacecraft, along with a team of researchers, to find a new planet for humans.",
+                trailer: "zSWdZVtXT7E",
+                watchLink: "https://hdmovie4.com/movie/79044-interstellar-2014-hindi-dubbed/"
+            },
+            {
+                id: 4,
+                title: "Dangal",
+                rating: 8.3,
+                genre: "Drama",
+                industry: "Bollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BMTQ4MzQzMzM2Nl5BMl5BanBnXkFtZTgwMTQ1NzU3MDI@._V1_FMjpg_UX1000_.jpg",
+                description: "Former wrestler Mahavir Singh Phogat and his two wrestler daughters struggle towards glory at the Commonwealth Games in the face of societal oppression.",
+                trailer: "x_7YlGv9u1g",
+                watchLink: "https://net22.cc/home?utm_source=home_page"
+            },
+            {
+                id: 5,
+                title: "The Dark Knight",
+                rating: 9.0,
+                genre: "Action",
+                industry: "Hollywood",
+                poster: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=2037&auto=format&fit=crop",
+                description: "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+                trailer: "EXeTwQWaywY",
+                watchLink: "https://net22.cc/home?utm_source=home_page"
+            },
+            {
+                id: 6,
+                title: "Zindagi Na Milegi Dobara",
+                rating: 8.2,
+                genre: "Comedy",
+                industry: "Bollywood",
+                poster: "https://i.pinimg.com/736x/e7/86/bf/e786bf20a60ae6cb1f3303b89fe82318.jpg",
+                description: "Three friends decide to turn their fantasy vacation into reality after one of them gets engaged.",
+                trailer: "ifIBOKUfJto",
+                watchLink: "https://net22.cc/home?utm_source=home_page"
+            },
+            {
+                id: 7,
+                title: "The Hangover",
+                rating: 7.7,
+                genre: "Comedy",
+                industry: "Hollywood",
+                poster: "https://i.etsystatic.com/12729518/r/il/cc1d75/1992451812/il_fullxfull.1992451812_fu7n.jpg",
+                description: "Three buddies wake up from a bachelor party in Las Vegas, with no memory of the previous night and the bachelor missing.",
+                trailer: "tcdUhdOlz9M",
+                watchLink: "https://net22.cc/home?utm_source=home_page"
+            },
+            {
+                id: 8,
+                title: "Shutter Island",
+                rating: 8.2,
+                genre: "Thriller",
+                industry: "Hollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BN2FjNWExYzEtY2YzOC00YjNlLTllMTQtNmIwM2Q1YzBhOWM1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+                description: "In 1954, a U.S. Marshal investigates the disappearance of a murderer who escaped from a hospital for the criminally insane.",
+                trailer: "5iaYLCiq5RM",
+                watchLink: "https://net22.cc/home?utm_source=home_page"
+            },
+            {
+                id: 9,
+                title: "3 Idiots",
+                rating: 8.4,
+                genre: "Comedy",
+                industry: "Bollywood",
+                poster: "https://upload.wikimedia.org/wikipedia/en/thumb/d/df/3_idiots_poster.jpg/250px-3_idiots_poster.jpg",
+                description: "Two friends are searching for their long lost companion. They revisit their college days and recall the memories of their friend who inspired them to think differently.",
+                trailer: "K0eDlFX9GMc",
+                watchLink: "https://net22.cc/home?utm_source=home_page"
+            },
+            {
+                id: 10,
+                title: "Andhadhun",
+                rating: 8.2,
+                genre: "Thriller",
+                industry: "Bollywood",
+                poster: "https://static.toiimg.com/thumb/msid-66098340,width-400,resizemode-4/66098340.jpg",
+                description: "A series of mysterious events change the life of a blind pianist, who must now report a crime that he should technically not have witnessed.",
+                trailer: "2iVYI99VGaw",
+                watchLink: "https://net22.cc/home?utm_source=home_page"
+            },
+            {
+                id: 11,
+                title: "John Wick",
+                rating: 7.4,
+                genre: "Action",
+                industry: "Hollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BMTU2NjA1ODgzMF5BMl5BanBnXkFtZTgwMTM2MTI4MjE@._V1_.jpg",
+                description: "An ex-hitman comes out of retirement to track down the gangsters that killed his dog and took everything from him.",
+                trailer: "C0BMx-qxsP4",
+                watchLink: "https://net22.cc/home?utm_source=home_page"
+            },
+            {
+                id: 12,
+                title: "Drishyam",
+                rating: 8.2,
+                genre: "Thriller",
+                industry: "Bollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BMDRlZWFkMjEtYmYyZi00MmE5LWIzMzUtYmM2N2M5Y2UxZDJjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+                description: "A common man takes desperate measures to save his family from the dark side of the law after they commit an unexpected crime.",
+                trailer: "AuuX2jY5YTE",
+                watchLink: "https://net22.cc/home?utm_source=home_page"
+            },
+            {
+                id: 13,
+                title: "Dhurandhar the revenge",
+                rating: 8.8,
+                genre: "Action",
+                industry: "Bollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BNjBiMGY2OTMtYTQwOS00ZTI4LTlhNzEtMWY5YjI2MGEzZjFmXkEyXkFqcGc@._V1_.jpg",
+                description: "Jaskirat Singh Rangi descends deeper into his alias as Hamza Ali Mazari, rising through Karachi's criminal hierarchy to claim the feared title Sher-e-Baloch while balancing loyalty, betrayal, and survival in a ruthless underworld.",
+                trailer: "3IHVOf6aS8OY8phZ",
+                watchLink: "https://net22.cc/home?utm_source=home_page"
+            },
+           {
+                id: 14,
+                title: "Border 2",
+                rating: 6.4,
+                genre: "Action",
+                industry: "Bollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BMTUxZjgwNTItMjQ5Yy00NGU4LTlhMGYtY2ZiN2Y2ZmQ1MTRiXkEyXkFqcGc@._V1_.jpg",
+                description: "Young Indian fighters prepared to protect their homeland from a greater threat during the 1971 Indo-Pak war.",
+                trailer: "L9F1AvVYE1zYcMYD",
+                watchLink: "https://net22.cc/home?utm_source=home_page"
+            },
+            {
+                id: 15,
+                title: "The Boys (2026)",
+                rating: 8.4,
+                genre: "Action",
+                industry: "Hollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BZjU4OWNiYzQtMzc1NS00NjZlLTgyYTctZWY4ZmEzMTkxYjA4XkEyXkFqcGc@._V1_.jpg",
+                description: "A group of vigilantes set out to take down corrupt superheroes who abuse their superpowers.",
+                trailer: "3ELMhRmWQMd8qC9N",
+                watchLink: "https://hdmovie4.com/movie/93387-the-boys-2026-hindi-season-5-complete/"
+            },
+         
+            {
+                id: 16,
+                title: "Predator: Badlands",
+                rating: 7.2,
+                genre: "Adventure",
+                industry: "Hollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BNTdjZGUxMTItNjRkNS00N2VhLWE4MjMtMjVhODMwMGIxNjUwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+                description: "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+                trailer: "RYTqGqt40jZC5Mhi",
+                watchLink: "https://hdmovie4.com/movie/41829-predator-badlands-2025-hindi-dubbed-jiohotstar/"
+            },
+            {
+                id: 17,
+                title: "Avatar: Fire and Ash (2025)",
+                rating: 7.3,
+                genre: "Adventure | Fantasy | Science Fiction",
+                industry: "Hollywood",
+                poster: "https://m.media-amazon.com/images/I/91rKpajXZpL.jpg",
+                description: "Three friends decide to turn their fantasy vacation into reality after one of them gets engaged.",
+                trailer: "TwN9f85tK3nKWz1X",
+                watchLink: "https://hdmovie4.com/movie/56974-avatar-fire-and-ash-2025-english-hd/"
+            },
+            {
+                id: 18,
+                title: "Ready or Not 2: Here I Come",
+                rating: 7.7,
+                genre: "Comedy | Horror",
+                industry: "Hollywood",
+                poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_Y9EnWfMCK4GmXaNFWHZKmLiEhbkovwebog&s",
+                description: "Three buddies wake up from a bachelor party in Las Vegas, with no memory of the previous night and the bachelor missing.",
+                trailer: "n8zauj0RkOLdGsGr",
+                watchLink: "https://hdmovie4.com/movie/62594-ready-or-not-2-here-i-come-2026-english-hdtc-v2/"
+            },
+    {
+                id: 19,
+                title: "Vadh 2",
+                rating: 7.3,
+                genre: "Crime | Thriller",
+                industry: "Bollywood",
+                poster: "https://upload.wikimedia.org/wikipedia/en/thumb/8/83/Vadh_2_poster.jpeg/250px-Vadh_2_poster.jpeg",
+                description: "A prison guard and inmate form an unlikely bond. When faced with a moral dilemma where truth remains hidden, they must make a choice with lasting consequences.",
+                trailer: "eOGxbBhqrFmuv30n",
+                watchLink: "https://hdmovie4.com/movie/59163-vadh-2-2026-hindi-hd/"
+            },
+           {
+                id: 20,
+                title: "O Romeo (2026) ",
+                rating: 5.4,
+                genre: "Gangster",
+                industry: "Bollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BZTQzZTgyODItYzg5My00YzhhLWFlYzctYTljM2E5NWI5NDcyXkEyXkFqcGc@._V1_.jpg",
+                description: "In post-independence Mumbai, the underworld rises amidst a changing city. This gritty tale explores the criminal landscape of a bygone era, weaving through the streets and shadows of India's bustling metropolis.",
+                trailer: "semf8GeeIhSzld1w",
+                watchLink: "https://hdmovie4.com/movie/39995-o-romeo-2026-hindi-hd-amzn/"
+            },
+           {
+                id: 21,
+                title: "Sunny Sanskari Ki Tulsi Kumari",
+                rating: 5.1,
+                genre: "Romantic",
+                industry: "Bollywood",
+                poster: "https://m.media-amazon.com/images/M/MV5BZWUxZjgzYmQtNzEzOS00NTIyLWEyODQtMzdkM2ZlNTk2NGUzXkEyXkFqcGc@._V1_.jpg",
+                description: "Two former lovers in Delhi try to rekindle old flames, leading to amusing mix-ups and deceptions. As chaos unfolds, a new unexpected romance blooms. Who will find their happy ending amid the confusion.",
+                trailer: "j5Eh4-8UUhOSiI9h",
+                watchLink: "https://hdmovie4.com/movie/77282-sunny-sanskari-ki-tulsi-kumari-2025-hindi-hd-netflix/"
+            },
+        ];
+
+        /* --- LOGIC --- */
+        let visibleCount = 20;
+        let activeGenre = "All";
+        let activeIndustry = "All";
+        let searchTerm = "";
+
+        const movieGrid = document.getElementById('movieGrid');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const searchInput = document.getElementById('searchInput');
+        const noMovies = document.getElementById('no-movies');
+        const filterBtns = document.querySelectorAll('.f-btn');
+
+        function renderMovies() {
+            // Sort Descending by ID (Newest First)
+            const sortedMovies = [...movies].sort((a, b) => b.id - a.id);
+
+            // Filter logic
+            const filtered = sortedMovies.filter(m => {
+                const matchesSearch = m.title.toLowerCase().includes(searchTerm.toLowerCase());
+                // Using includes for genre to support pipe-separated strings
+                const matchesGenre = activeGenre === "All" || m.genre.toLowerCase().includes(activeGenre.toLowerCase());
+                const matchesIndustry = activeIndustry === "All" || m.industry === activeIndustry;
+                return matchesSearch && matchesGenre && matchesIndustry;
+            });
+
+            movieGrid.innerHTML = "";
+            const toShow = filtered.slice(0, visibleCount);
+
+            if (toShow.length === 0) {
+                noMovies.style.display = "block";
+                loadMoreBtn.style.display = "none";
+            } else {
+                noMovies.style.display = "none";
+                toShow.forEach(movie => {
+                    const card = document.createElement('div');
+                    card.className = 'movie-card';
+                    card.innerHTML = `
+                        <div class="poster-container">
+                            <span class="card-meta">${movie.industry}</span>
+                            <img src="${movie.poster}" alt="${movie.title}" onerror="this.src='https://via.placeholder.com/300x450?text=Poster+Unavailable'">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">${movie.title}</h3>
+                            <div class="card-info">
+                                <span class="rating"><i class="fas fa-star"></i> ${movie.rating}</span>
+                                <span style="font-size: 0.75rem; text-align: right; max-width: 60%;">${movie.genre.split('|')[0].trim()}</span>
+                            </div>
+                        </div>
+                    `;
+                    card.onclick = () => openModal(movie);
+                    movieGrid.appendChild(card);
+                });
+
+                // Show More Visibility
+                loadMoreBtn.style.display = (visibleCount >= filtered.length) ? "none" : "inline-block";
+            }
+        }
+
+        /* --- HANDLERS --- */
+        searchInput.oninput = (e) => {
+            searchTerm = e.target.value;
+            visibleCount = 20;
+            renderMovies();
+        };
+
+        filterBtns.forEach(btn => {
+            btn.onclick = () => {
+                const type = btn.dataset.type;
+                const val = btn.dataset.filter;
+
+                if(type === 'genre') {
+                    document.querySelectorAll('.f-btn[data-type="genre"]').forEach(b => b.classList.remove('active'));
+                    activeGenre = val;
+                } else {
+                    document.querySelectorAll('.f-btn[data-type="industry"]').forEach(b => b.classList.remove('active'));
+                    activeIndustry = val;
+                }
+                
+                btn.classList.add('active');
+                visibleCount = 20;
+                renderMovies();
+            };
+        });
+
+        loadMoreBtn.onclick = () => {
+            visibleCount += 20;
+            renderMovies();
+        };
+
+        /* --- MODAL LOGIC --- */
+        function openModal(movie) {
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalContent = document.getElementById('modalContent');
+            
+            let trailerHTML = '';
+            if (movie.trailer && movie.trailer.trim() !== "" && movie.trailer.length > 5) {
+                trailerHTML = `
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/${movie.trailer}" allowfullscreen></iframe>
+                    </div>
+                `;
+            }
+
+            modalContent.innerHTML = `
+                ${trailerHTML}
+                <div class="modal-details">
+                    <span class="modal-genre">${movie.genre} | ${movie.industry}</span>
+                    <h2>${movie.title}</h2>
+                    <p class="modal-desc">${movie.description}</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                        <span style="font-weight: 700; color: #f4c518; font-size: 1.2rem;"><i class="fas fa-star"></i> ${movie.rating}/10</span>
+                        <a href="${movie.watchLink}" target="_blank" class="btn-watch">
+                            <i class="fas fa-play"></i> Watch Movie
+                        </a>
+                    </div>
+                </div>
+            `;
+            modalOverlay.style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
+        document.getElementById('closeModal').onclick = closeModal;
+        window.onclick = (e) => { if(e.target.id === 'modalOverlay') closeModal(); };
+
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = "none";
+            document.getElementById('modalContent').innerHTML = "";
+            document.body.style.overflow = "auto";
+        }
+
+        /* --- NAVBAR SCROLL --- */
+        window.onscroll = () => {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        };
+
+        /* --- CONTACT FORM --- */
+        document.getElementById('contactForm').onsubmit = (e) => {
+            e.preventDefault();
+            const n = document.getElementById('name').value;
+            const s = document.getElementById('subject').value;
+            const m = document.getElementById('message').value;
+            const mailto = `mailto:vijayvalmiki960@gmail.com?subject=${encodeURIComponent(s)}&body=${encodeURIComponent("From: " + n + "\n\n" + m)}`;
+            window.location.href = mailto;
+        };
+
+        // Initialize
+        renderMovies();
+    </script>
+  <!-- AD 4 -->
+    <div class="container">
+        <div class="ad-banner">
+      <script async="async" data-cfasync="false" src="https://pl29151530.profitablecpmratenetwork.com/6ef960f39cc864e227cd5ae2cb4c8bda/invoke.js"></script>
+<div id="container-6ef960f39cc864e227cd5ae2cb4c8bda"></div>
+
+    </div>
+
+</body>
+</html>
